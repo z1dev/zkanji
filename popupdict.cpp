@@ -291,16 +291,12 @@ void PopupDictionary::floatWindow(bool dofloat, int screen)
 
         setBorderStyle(BorderStyle::Docked);
 
-        QSize &s = FormStates::popupdict.normalsize;
-        if (s.isNull() || !s.isValid())
-            s = QSize(ag.width() - 8, 224);
+        QSize s = FormStates::popupdict.normalsize;
+        if (s.isEmpty())
+            s = QSize(ag.width() / 2, 224);
 
-        if (s.width() > ag.width() - 4)
-            s.setWidth(ag.width() - 8);
-        if (s.height() > ag.height() - 4)
-            s.setHeight(ag.height() - 8);
-
-        setGeometry(QRect(ag.right() - s.width() - 4, ag.bottom() - s.height() - 4, s.width(), s.height()));
+        resize(s.boundedTo(ag.size()));
+        move(ag.x() + ag.width() - width(), ag.y() + ag.height() - height());
         resizeToFullWidth();
 
         ui->floatButton->setIcon(QIcon(":/floatwnd.svg"));
@@ -376,8 +372,8 @@ void PopupDictionary::resizeToFullWidth()
 
     QRect sr = qApp->desktop()->availableGeometry(instance);
     QRect r = geometry();
-    r.setLeft(sr.left() + 4);
-    r.setWidth(sr.width() - 8);
+    r.setLeft(sr.left());
+    r.setWidth(sr.width());
     setGeometry(r);
 }
 
